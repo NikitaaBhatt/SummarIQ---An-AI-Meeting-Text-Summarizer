@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SummarIQ - AI Meeting Text Summarizer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">SummarIQ</div>
+            <h1 class="main-title">AI Meeting Text Summarizer</h1>
+        </div>
+
+        <div class="main-section">
+            <div class="controls">
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <span style="font-weight: 600;">Modes:</span>
+                    <div class="modes">
+                        <button class="mode-btn active" data-mode="paragraph">Paragraph</button>
+                        <button class="mode-btn" data-mode="bullet">Bullet Points</button>
+                        <button class="mode-btn" data-mode="custom">Custom</button>
+                    </div>
+                </div>
+                
+                <div class="length-control">
+                    <span style="font-weight: 600;">Summary Length:</span>
+                    <span>Short</span>
+                    <input type="range" class="length-slider" min="1" max="3" value="2" id="lengthSlider">
+                    <span>Long</span>
+                </div>
+
+                <button class="delete-btn" onclick="clearAll()">🗑️ Clear All</button>
+            </div>
+
+            <div class="content-area">
+                <div class="input-section">
+                    <div class="file-upload">
+                        <input type="file" id="fileInput" class="file-input" accept=".txt,.doc,.docx,.pdf">
+                        <label for="fileInput" class="file-label">📄 Upload Document</label>
+                    </div>
+                    
+                    <textarea 
+                        class="textarea" 
+                        id="inputText"
+                        placeholder="Enter or paste your meeting notes, call transcript, or any text you want to summarize..."
+                    ></textarea>
+                    
+                    <div class="custom-input" id="customInput">
+                        <input 
+                            type="text" 
+                            id="customPrompt"
+                            placeholder="Enter custom instructions (e.g., 'Focus on action items only')"
+                        >
+                    </div>
+                </div>
+
+                <div class="output-section">
+                    <div class="error-message" id="errorMessage"></div>
+                    <div class="success-message" id="successMessage"></div>
+                    
+                    <div class="loading" id="loading">
+                        <div class="spinner"></div>
+                        <div>Generating summary...</div>
+                    </div>
+                    
+                    <textarea 
+                        class="textarea" 
+                        id="outputText"
+                        placeholder="Your AI-generated summary will appear here..."
+                        style="display: block;"
+                    ></textarea>
+                    
+                    <div class="output-actions" id="outputActions">
+                        <button class="action-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                        <button class="action-btn" onclick="downloadSummary()">💾 Download</button>
+                        <button class="action-btn" onclick="showEmailSection()">📧 Email</button>
+                    </div>
+                </div>
+            </div>
+
+            <button class="summarize-btn" id="summarizeBtn" onclick="generateSummary()">
+                ✨ Generate Summary
+            </button>
+
+            <div class="email-section" id="emailSection">
+                <h3 style="margin-bottom: 15px; color: #2d3748;">Send Summary via Email</h3>
+                <input 
+                    type="email" 
+                    class="email-input" 
+                    id="recipientEmail"
+                    placeholder="Enter recipient's email address"
+                >
+                <button class="send-btn" onclick="sendEmail()">Send Summary</button>
+                <div class="error-message" id="emailError"></div>
+                <div class="success-message" id="emailSuccess"></div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2 class="info-title">Free AI Summarizer</h2>
+            <p class="info-subtitle">
+                SummarIQ can condense meeting notes, reports, or documents down to the key points 
+                instantly. Our AI uses natural language processing to locate critical information 
+                while maintaining the original context.
+            </p>
+
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-title">AI-powered</div>
+                    <p>Extract key points from any document in seconds using advanced AI technology</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">🔧</div>
+                    <div class="feature-title">Versatile</div>
+                    <p>Use with meeting notes, transcripts, reports, or any long-form content</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">⚙️</div>
+                    <div class="feature-title">Customizable</div>
+                    <p>Choose between paragraph or bullet point style and adjust summary length</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">📱</div>
+                    <div class="feature-title">Flexible</div>
+                    <p>Edit, download, copy, or share your summaries directly via email</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="api.js"></script>
+    <script src="ui.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
